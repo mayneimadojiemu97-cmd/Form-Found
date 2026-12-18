@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form & Found</title>
+<meta name="claude:search" content="Landing page for Form & Found, an interior architecture and design studio working on homes, workplaces and hotels. The hero has a lens that shows the same room before and after renovation. Includes projects, services, design principles, a featured hotel, sample client quotes and a fill-in-the-sentence project enquiry. Sand, burgundy, olive and espresso with large, light serif type and furniture that turns in 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Newsreader:opsz,wght@6..72,200..600&display=swap" rel="stylesheet">
+<style>
+/* Idea: every room has two states, as found and as formed.
+   Colour comes in flat, hard-edged fields. Images open like a door: a vertical slice widening. */
+:root{
+  color-scheme:light;
+  --ivory:#efe8da; --sand:#d8cab4; --stone:#c3b7a5; --taupe:#8d7c69;
+  --espresso:#2a1912; --burgundy:#4f1120; --olive:#57562f;
+  --gut:clamp(20px,4vw,64px);
+  --open:cubic-bezier(.7,0,.15,1);
+  --serif:"Newsreader","Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--ivory);color:var(--espresso);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3,.say{font-family:var(--serif);font-weight:300;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(48px,8vw,136px)}
+p{max-width:58ch}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--burgundy);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;white-space:nowrap;border:0;background:var(--burgundy);color:var(--ivory);font-weight:600;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn{background-image:linear-gradient(var(--wipe,var(--espresso)),var(--wipe,var(--espresso)));background-size:100% 0;background-position:0 100%;background-repeat:no-repeat;transition:background-size .45s var(--open),translate .5s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{background-size:100% 100%}
+/* asterisk cursor, mouse only */
+.cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:none}
+.mouse .cur{display:block}
+.mouse,.mouse *{cursor:none!important}.mouse input,.mouse select{cursor:auto!important}
+.cur svg{position:absolute;width:32px;height:32px;margin:-16px;fill:none;transition:rotate .6s var(--open),scale .35s}
+.cur.hot svg{rotate:120deg;scale:1.45}
+.cur b{position:absolute;left:22px;top:14px;background:var(--ivory);color:var(--espresso);font:600 14px/1.3 "Instrument Sans",sans-serif;padding:5px 11px;white-space:nowrap;clip-path:inset(0 100% 0 0);transition:clip-path .35s var(--open)}
+.cur.say b{clip-path:inset(0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ch{display:inline-block;white-space:nowrap}.ch i{font-style:normal;display:inline-block;font-weight:var(--w,inherit);transition:font-weight .25s linear}
+.slice{overflow:hidden}
+.js .slice{clip-path:inset(0 46% 0 46%);transition:clip-path 1.3s var(--open)}
+.js .slice.in{clip-path:inset(0)}
+.slice img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:36px;height:72px;padding-inline:var(--gut) 0;transition:transform .5s var(--open),background .3s}
+.nav.solid{background:var(--ivory)}
+.nav.away:not(:focus-within){transform:translateY(-100%)}
+.nav .logo{white-space:nowrap;font:400 28px/1 var(--serif);letter-spacing:-.03em;text-decoration:none;margin-right:12px;padding-block:12px}
+.nav .lk{text-decoration:none;font-weight:500;padding-block:12px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 2px no-repeat;transition:background-size .4s var(--open)}
+.nav .lk:hover{background-size:100% 2px}
+.nav .btn{height:100%;margin-left:auto}
+@media(max-width:820px){.nav .lk{display:none}.nav .btn{padding-inline:20px}}
+
+.hero{position:relative;background:var(--sand)}
+.view{position:relative;height:calc(100vh - 40px);height:calc(100svh - 40px);min-height:560px;overflow:hidden;touch-action:pan-y}
+.stage{--x:58%;--y:64%;--r:0px;position:absolute;top:0;left:50%;width:max(100%,177.78vh);aspect-ratio:16/9;transform:translateX(-50%);container-type:size}
+.js .stage{animation:open 1.5s var(--open) both}
+@keyframes open{from{clip-path:inset(0 35% 0 52%)}to{clip-path:inset(0)}}
+.stage>img,.found{position:absolute;inset:0}
+.hero h1{position:absolute;left:21%;top:12.5%;color:#47091a;mix-blend-mode:multiply;line-height:.8;white-space:nowrap;letter-spacing:-.04em}
+.hero h1 span{display:block}
+.hero h1 .a{font-size:14.6cqw}
+.hero h1 .b{font-size:8.2cqw;margin-top:.26em;line-height:.9}
+.stair{clip-path:polygon(77.08% 0.00%,77.00% 6.67%,76.08% 8.44%,76.08% 10.00%,74.17% 12.22%,72.50% 14.07%,70.83% 16.07%,69.17% 18.52%,67.50% 21.11%,66.04% 24.07%,64.79% 27.41%,64.17% 30.00%,64.00% 32.22%,63.96% 41.48%,63.98% 55.33%,64.12% 58.81%,64.58% 61.41%,65.62% 63.93%,67.46% 66.22%,70.04% 68.81%,72.92% 71.33%,75.50% 73.63%,77.08% 75.04%,78.38% 76.89%,79.42% 79.93%,80.46% 83.63%,81.21% 86.81%,81.25% 91.48%,100.00% 91.48%,100.00% 0.00%)}
+.found{clip-path:circle(var(--r) at var(--x) var(--y))}
+.ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border:2px solid var(--ivory);border-radius:50%;pointer-events:none}
+.ring span{position:absolute;top:100%;left:50%;transform:translate(-50%,-50%);background:var(--ivory);padding:5px 12px;font-size:14px;font-weight:600;white-space:nowrap;line-height:1.3}
+.all .ring{opacity:0}
+.slab{position:absolute;z-index:3;left:0;bottom:-40px;width:min(430px,86vw);background:var(--ivory);padding:32px 32px 0 var(--gut)}
+.slab p{font-size:18px;line-height:1.5}
+.slab div{display:flex;margin:26px -32px 0 calc(var(--gut)*-1)}
+.slab .btn{flex:1;justify-content:center;min-height:64px;padding:0 14px}
+.slab .alt{background:var(--espresso)}
+.slab .alt{--wipe:var(--olive)}
+@media(max-aspect-ratio:1/1){
+  .stage{left:calc(88vw - 113.8vh);width:177.78vh;transform:translateY(-50px)}
+  .hero h1{left:calc(113.8vh - 83vw);top:20%}
+  .hero h1 .a{font-size:28vw}.hero h1 .b{font-size:16vw}
+  .slab{width:min(92vw,520px);padding-top:24px;bottom:-100px}
+  .view{height:calc(100vh - 100px);height:calc(100svh - 100px)}
+}
+@media(max-height:559px){.stage{width:max(100%,996px)}}
+</style>
+<div class="cur star" id="star" aria-hidden="true"><svg viewBox="0 0 30 30"><path stroke="#efe8da" stroke-width="6" stroke-linecap="square" d="M15 4.5v21M5.9 9.7l18.2 10.6M24.1 9.7 5.9 20.3"/><path stroke="#4f1120" stroke-width="2.6" d="M15 3v24M4.6 9l20.8 12M25.4 9 4.6 21"/></svg></div><div class="cur" id="tag" aria-hidden="true"><b></b></div>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Form &amp; Found</a>
+  <a class="lk" href="#studio">Studio</a><a class="lk" href="#projects">Projects</a><a class="lk" href="#services">Services</a><a class="lk" href="#pieces">Pieces</a><a class="lk" href="#salt-house">The Salt House</a>
+  <a class="btn" href="#enquire">Start a project</a>
+</header>
+<main>
+<section class="hero" id="top">
+  <div class="view" id="view" data-cur="Look closer">
+    <div class="stage" id="stage">
+      <img src="img/hero.jpg" alt="A tall plastered room with a spiral stair, a burgundy sofa and a rough stone table in late sun" fetchpriority="high">
+      <h1><span class="a">Found,</span> <span class="b">then formed.</span></h1>
+      <img class="stair" src="img/hero.jpg" alt="">
+      <div class="found"><img src="img/found.jpg" alt="The same room before work began: cracked plaster, bare brick and a raw concrete stair"></div>
+      <div class="ring"><span>As we found it</span></div>
+    </div>
+  </div>
+  <div class="slab">
+    <p>Interior architecture for homes, workplaces and hotels, made from the buildings already standing.</p>
+    <div><a class="btn" href="#enquire">Start a project</a><button class="btn alt" id="flip" aria-pressed="false">See it as found</button></div>
+  </div>
+</section>
+
+<style>
+.studio{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(190px,21vw,320px) 0 clamp(100px,13vw,200px) var(--gut)}
+.studio .say{grid-column:1/8;grid-row:1;font-size:clamp(32px,3.9vw,70px);line-height:1.08;z-index:1;text-wrap:pretty}
+.studio .say span{opacity:var(--o,1)}
+.studio figure{grid-column:9/13;grid-row:1/3;position:relative;margin-top:-6vw;align-self:start}
+.studio figure::before{content:"";position:absolute;inset:34% 0 -9% -16%;background:var(--burgundy)}
+.studio .slice{position:relative;aspect-ratio:3/4.5}
+.studio dl{grid-column:2/8;display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:clamp(56px,8vw,130px)}
+.studio dt{font:400 clamp(28px,2.6vw,42px)/1 var(--serif);letter-spacing:-.02em;border-top:3px solid;padding:18px 0 14px}
+@media(max-width:820px){
+  .studio{padding-top:210px}
+  .studio .say{grid-column:1/13;padding-right:var(--gut)}
+  .studio .say span{opacity:var(--o,1)}
+.studio figure{grid-column:4/13;grid-row:2;margin-top:64px}
+  .studio dl{grid-column:1/13;grid-row:3;padding-right:var(--gut);margin-top:100px;gap:28px}
+}
+@media(max-width:520px){.studio dl{grid-template-columns:1fr}}
+</style>
+<section class="studio" id="studio">
+  <h2 class="say" id="fill">A building arrives with its own opinions. The light has a favourite wall. The floor remembers a doorway. We listen first, draw second, and add only what the room was missing.</h2>
+  <figure><div class="slice"><img loading="lazy" src="img/arches.jpg" alt="A plastered corridor of three deep arches lit from above"></div></figure>
+  <dl>
+    <div><dt>Found</dt><dd>The structure, the daylight, the odd corner, the stone already under the carpet. We survey all of it before we propose anything.</dd></div>
+    <div><dt>Form</dt><dd>The stair, the joinery, the lamp, the one heavy table. Drawn by us, made by people we know by name, and built to age in public.</dd></div>
+  </dl>
+</section>
+
+<style>
+.turn{position:relative;height:260vh;background:#b8aa95}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.turn .word{position:absolute;left:0;right:0;top:6%;text-align:center;font:300 min(32.5vw,70vh)/.9 var(--serif);letter-spacing:-.055em;color:var(--ivory);white-space:nowrap}
+.obj{position:absolute;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.obj canvas{display:block;width:100%;height:auto;pointer-events:none}
+.turn .big{left:50%;bottom:13%;width:min(88vw,132vh);margin-left:calc(min(88vw,132vh)/-2);scale:var(--k,1)}
+.turn .sideL,.turn .sideR{width:min(30vw,52vh);bottom:15%}
+.turn .sideL{left:-7vw;translate:var(--tl,0) 0}.turn .sideR{right:-5vw;bottom:19%;width:min(34vw,60vh);translate:var(--tr,0) 0}
+.turn .cap{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:space-between;gap:24px;padding-inline:var(--gut);align-items:end}
+.turn .cap p:first-child{font:400 clamp(24px,2.3vw,36px)/1.1 var(--serif);max-width:20ch}
+.turn .cap p+p{font-weight:600;font-size:16px;text-align:right;max-width:26ch}
+@media(max-aspect-ratio:1/1){.turn .word{top:15%;font-size:32.5vw}.turn .big{width:124vw;margin-left:-62vw;bottom:27%}.turn .sideL{width:52vw;left:-24vw;bottom:15%}.turn .sideR{width:60vw;right:-24vw;bottom:44%}.turn .cap p+p{font-size:15px;max-width:15ch}}
+</style>
+<section class="turn" id="turn" aria-label="Furniture drawn by the studio">
+  <div class="pin" data-cur="Drag to turn">
+    <div class="word" aria-hidden="true">formed</div>
+    <div class="obj sideL"><canvas data-piece="chair" data-a="60" role="img" aria-label="Olive lounge chair"></canvas></div>
+    <div class="obj sideR"><canvas data-piece="lamp" data-a="200" role="img" aria-label="Arched lamp on a travertine block"></canvas></div>
+    <div class="obj big" data-drag><canvas data-piece="sofa" data-a="0" role="img" aria-label="Curved burgundy sofa, turning"></canvas></div>
+    <div class="cap"><p>When a room needs something that doesn’t exist, we draw it.</p><p>Scroll or drag to walk around it</p></div>
+  </div>
+</section>
+
+<style>
+.proj{background:var(--sand);padding:clamp(80px,10vw,160px) 0 clamp(110px,14vw,220px)}
+.proj>h2{padding-inline:var(--gut);margin-bottom:clamp(48px,6vw,96px)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.p{position:relative}
+.p .card{position:relative;z-index:1;padding:30px 32px 34px;width:min(440px,88%);transition:transform .7s var(--open)}
+.p h3{font-size:clamp(36px,3.9vw,62px);margin-bottom:10px}
+.p .kind{font-weight:600;margin-bottom:18px}
+.p .card p+p{font-size:16px;line-height:1.5}
+.p{perspective:1100px}.p .slice{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:clip-path 1.3s var(--open),transform .5s cubic-bezier(.2,.7,.2,1)}
+.p .slice img{transform:scale(1.1) translate(var(--ix,0px),var(--iy,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.p .card{transform:translate(var(--cx,0px),var(--cy,0px))!important;transition:transform .5s cubic-bezier(.2,.7,.2,1)!important}
+.p1{grid-column:2/7;grid-row:1/3}.p1 .slice{aspect-ratio:3/4}
+.p1 .card{background:var(--olive);color:var(--ivory);margin:-120px 0 0 -8.5vw}
+.p1:hover .card{transform:translateX(24px)}
+.p2{grid-column:8/13;grid-row:1;margin-top:13vw;margin-left:-5vw}.p2 .slice{aspect-ratio:4/3.3}
+.p2 .card{background:var(--burgundy);color:var(--ivory);margin:-64px 0 0 -7vw}
+.p2:hover .card{transform:translateX(-24px)}
+.p3{grid-column:5/13;grid-row:3;margin-top:9vw}.p3 .slice{aspect-ratio:16/9.4}
+.p3 .card{background:var(--ivory);position:absolute;left:-15vw;top:17%}
+.p3:hover .card{transform:translateX(24px)}
+@media(max-width:820px){
+  .p1,.p2,.p3{grid-column:1/13;grid-row:auto;margin:0 0 72px}
+  .p1{padding-right:var(--gut)}.p2{padding-left:var(--gut)}.p3{margin-bottom:0}
+  .p1 .card{margin:-90px 0 0 0}.p2 .card{margin:-56px 0 0 auto}
+  .p3 .slice{aspect-ratio:1/1}.p3 .card{position:relative;left:0;top:0;margin-top:-70px}
+}
+</style>
+<section class="proj" id="projects">
+  <h2>Selected projects</h2>
+  <div class="grid">
+    <article class="p p1" data-cur="Quarry House"><div class="slice"><img loading="lazy" src="img/quarry.jpg" alt="Living room with a raw quarry stone wall, olive lounge chair and paper lantern"></div>
+      <div class="card"><h3>Quarry House</h3><p class="kind">Residential, Puglia</p><p>Found: a stone cutter’s store with one good wall. Formed: a family house that leans its whole weight against it.</p></div></article>
+    <article class="p p2" data-cur="Ledger Press"><div class="slice"><img loading="lazy" src="img/office.jpg" alt="Publishing office with a long dark reading table and burgundy archive shelves"></div>
+      <div class="card"><h3>Ledger Press</h3><p class="kind">Commercial, Antwerp</p><p>Found: a 1960s banking hall, too grand to work in. Formed: one long shared table and a wall of red shelves that quiet it down.</p></div></article>
+    <article class="p p3" data-cur="Table Verde"><div class="slice"><img loading="lazy" src="img/resto.jpg" alt="Restaurant with olive plaster walls, a curved leather banquette and clay wall lights"></div>
+      <div class="card"><h3>Table Verde</h3><p class="kind">Hospitality, Porto</p><p>Found: a narrow tannery nobody could light. Formed: thirty covers, green walls, and lamps the size of a palm.</p></div></article>
+  </div>
+</section>
+
+<style>
+.serv{background:var(--olive);color:var(--ivory);padding-top:clamp(80px,10vw,150px)}
+.serv>h2{padding-inline:var(--gut);margin-bottom:clamp(44px,6vw,90px);max-width:13ch}
+.cols{display:flex;height:min(86vh,860px);border-top:2px solid var(--ivory)}
+.col{position:relative;flex:1 1 0;overflow:hidden;border-left:2px solid var(--ivory);transition:flex-grow .9s var(--open)}
+.col:first-child{border-left:0}
+.col.on{flex-grow:3.6}
+.col .pic{position:absolute;inset:0;clip-path:inset(100% 0 0);transition:clip-path .8s var(--open)}
+.col.out .pic{clip-path:inset(0 0 100%)}.col.snap .pic{transition:none}
+.col.on .pic{clip-path:inset(0)}
+.col .pic img{width:66vw;max-width:none}
+.col h3{font-weight:400;position:absolute;inset:0;z-index:2}
+.col h3 button{all:unset;box-sizing:border-box;position:absolute;inset:0;padding:26px clamp(18px,2vw,32px);font-size:clamp(23px,2.1vw,38px);line-height:1.04;cursor:pointer;display:flex;align-items:flex-end}
+.col h3 button:focus-visible{outline:4px solid var(--ivory);outline-offset:-8px}
+.col.on h3 button{align-items:flex-start;padding-right:min(50%,180px);color:var(--ivory)}
+.col .tx{position:absolute;z-index:3;left:0;bottom:0;width:min(430px,100%);background:var(--ivory);color:var(--espresso);padding:28px 32px 32px;visibility:hidden;transform:translateY(100%);transition:transform .7s var(--open),visibility .7s}
+.col.on .tx{visibility:visible;transform:none;transition-delay:.35s}
+.tx ul{margin-top:16px;font-weight:600;font-size:16px}
+.tx li{border-top:2px solid var(--stone);padding-block:8px}
+.peek{position:absolute;z-index:4;right:clamp(18px,2vw,32px);top:clamp(18px,2vw,32px);width:clamp(84px,8.4vw,140px);aspect-ratio:1;padding:0;border:2px solid var(--ivory);border-radius:50%;overflow:hidden;scale:0;transition:scale .5s var(--open)}
+.col.on .peek{scale:1;transition-delay:.5s}.col.on .peek:hover{scale:1.18;transition-delay:0s}
+.col .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a1912b8,#2a191200 42%)}
+@media(max-width:820px){
+  .cols{flex-direction:column;height:auto}
+  .col,.col.on{flex:none;height:84px;border-left:0;border-top:2px solid var(--ivory);transition:height .8s var(--open)}
+  .col:first-child{border-top:0}.col.on{height:600px}
+  .col h3 button,.col.on h3 button{align-items:flex-start;padding:26px var(--gut);width:auto;font-size:28px}
+  .col .pic img{width:100%}.col .tx{width:90%;padding-inline:var(--gut)}
+}
+</style>
+<section class="serv" id="services">
+  <h2>Four ways to work with us</h2>
+  <div class="cols" id="cols" data-cur="">
+    <div class="col on"><div class="pic"><img loading="lazy" src="img/stairwell.jpg" alt=""></div><button class="peek" data-n="1" aria-label="Next: Residential design"><img loading="lazy" src="img/basin.jpg" alt=""></button><h3><button aria-expanded="true">Interior architecture</button></h3><div class="tx"><p>Moving walls, openings and stairs so a plan finally makes sense.</p><ul><li>Survey and feasibility</li><li>Spatial planning and permits</li><li>Construction drawings and site visits</li></ul></div></div>
+    <div class="col"><div class="pic"><img loading="lazy" src="img/basin.jpg" alt=""></div><button class="peek" data-n="2" aria-label="Next: Commercial interiors"><img loading="lazy" src="img/shop.jpg" alt=""></button><h3><button aria-expanded="false">Residential design</button></h3><div class="tx"><p>Whole homes, designed around how you really spend a Tuesday.</p><ul><li>Kitchens, bathrooms and joinery</li><li>Lighting and material schedules</li><li>Bespoke furniture</li></ul></div></div>
+    <div class="col"><div class="pic"><img loading="lazy" src="img/shop.jpg" alt=""></div><button class="peek" data-n="3" aria-label="Next: Styling"><img loading="lazy" src="img/shelf.jpg" alt=""></button><h3><button aria-expanded="false">Commercial interiors</button></h3><div class="tx"><p>Offices, shops, restaurants and hotels that earn their floor area.</p><ul><li>Concept and brand translation</li><li>Fit-out design and tender</li><li>Phased work in open premises</li></ul></div></div>
+    <div class="col"><div class="pic"><img loading="lazy" src="img/shelf.jpg" alt=""></div><button class="peek" data-n="0" aria-label="Next: Interior architecture"><img loading="lazy" src="img/stairwell.jpg" alt=""></button><h3><button aria-expanded="false">Styling</button></h3><div class="tx"><p>The last five percent: objects, textiles and art, placed by hand.</p><ul><li>Sourcing from makers and dealers</li><li>Installation days</li><li>Styling for photography</li></ul></div></div>
+  </div>
+</section>
+
+<style>
+.pcs{background:var(--espresso);color:var(--ivory);padding:clamp(90px,10vw,160px) 0 0;position:relative;overflow:hidden}
+.pcs h2{padding-inline:var(--gut)}
+.pcs .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(80vh,820px);margin-top:20px}
+.show{position:relative;background:radial-gradient(closest-side at 52% 50%,#65472f 0,#2a191200)}
+.show .obj{left:8%;right:2%;top:50%;translate:0 -54%;max-width:80vh;margin:auto}
+.show canvas{transition:opacity .35s}.show.sw canvas{opacity:0}
+.info{position:absolute;left:var(--gut);bottom:44px;max-width:340px;pointer-events:none}
+.info h3{font-size:clamp(40px,4.4vw,74px);margin-bottom:10px}
+.info p{color:#dfd3c0;font-size:16px;line-height:1.5}
+.tall{display:flex;border-top:1px solid #7b6353}
+.tall button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;flex:1 1 0;border:0;border-left:1px solid #7b6353;background:none;color:var(--ivory);padding:24px 18px;text-align:left;cursor:pointer;overflow:hidden;transition:flex-grow .7s var(--open),color .4s}
+.tall button::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:inset(100% 0 0);transition:clip-path .7s var(--open)}
+.tall button[aria-pressed=true]{flex-grow:2}
+.tall button[aria-pressed=true]::before{clip-path:inset(0)}
+.tall b{position:relative;display:block;font:400 clamp(24px,2.2vw,36px)/1 var(--serif);letter-spacing:-.02em}
+.tall span{position:relative;display:block;font-size:15px;line-height:1.35;margin-top:8px;opacity:0;transition:opacity .3s}
+.tall button[aria-pressed=true] span{opacity:1;transition-delay:.35s}
+.tall img{position:absolute;left:50%;bottom:5%;width:clamp(200px,19vw,330px);max-width:none;height:auto;translate:-50% 0;transition:scale .7s var(--open);scale:.82}
+.tall button[aria-pressed=true] img,.tall button:hover img{scale:1}
+.tall button:focus-visible{outline:3px solid var(--ivory);outline-offset:-6px}
+@media(max-width:820px){
+  .pcs .wrap{grid-template-columns:1fr}.show{height:124vw;max-height:820px}.show .obj{left:4%;right:4%;translate:0 -66%}
+  .info{bottom:28px;right:var(--gut);max-width:none}
+  .tall{height:250px}.tall button{padding:16px 10px}.tall b{font-size:22px}.tall span{display:none}.tall img{width:150px}
+}
+</style>
+<section class="pcs" id="pieces">
+  <h2>Pieces from our rooms</h2>
+  <div class="wrap">
+    <div class="show" id="show" data-cur="Drag to turn"><div class="obj" data-drag><canvas id="main" data-piece="chair" data-a="20" data-auto role="img" aria-label="Olive lounge chair, turning"></canvas></div>
+      <div class="info" aria-live="polite"><h3 id="pn">Moss</h3><p id="pd">A low chair in olive linen on walnut feet, drawn for the window at Quarry House.</p></div></div>
+    <div class="tall" id="tall" data-cur=""></div>
+  </div>
+</section>
+
+<style>
+.phil{background:var(--burgundy);color:var(--ivory);padding:clamp(110px,14vw,230px) 0;overflow:clip}
+.row{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.row+.row{margin-top:clamp(90px,11vw,190px)}
+.row h2{grid-column:1/13;grid-row:1;font-size:clamp(64px,13.2vw,250px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;position:relative;z-index:2;text-wrap:nowrap}
+.row h2 span{display:block;transform:translateX(var(--s,0))}
+.row p{font-size:18px;z-index:2}
+.phil .slice{position:relative}.phil .slice::after{transition:opacity .5s;content:"";position:absolute;inset:0;background:#b9808b;mix-blend-mode:multiply}
+.row figure{grid-row:1;position:relative;z-index:1}
+.row:hover .slice::after{opacity:.65}.row .slice img{translate:var(--ix,0) var(--iy,0);scale:1.1}
+.r1 h2{padding-left:var(--gut)}.r1 figure{grid-column:8/12;margin-bottom:-11vw}.r1 .slice{aspect-ratio:4/5}.r1 p{grid-column:2/6;margin-top:48px}
+.r2 h2{padding-left:12vw}.r2 figure{grid-column:1/5;margin-bottom:-12vw}.r2 .slice{aspect-ratio:1/1}.r2 p{grid-column:8/12;margin-top:48px}
+.r3 h2{padding-left:var(--gut)}.r3 p{grid-column:4/9;margin-top:48px}
+@media(max-width:820px){
+  .row h2{white-space:normal;text-wrap:wrap;font-size:19vw}
+  .r2 h2{padding-left:20vw}
+  .row p{grid-column:1/13!important;padding-inline:var(--gut);margin-top:32px}
+  .r1 figure{grid-column:6/13;margin:0 0 20vw}.r2 figure{grid-column:1/8;margin:0 0 22vw}
+}
+</style>
+<section class="phil" id="philosophy" aria-label="Design philosophy">
+  <div class="row r1"><figure><div class="slice"><img loading="lazy" src="img/found.jpg" alt="Cracked plaster and exposed brick" style="object-position:58% 60%"></div></figure><h2><span data-s="-5" data-w>Keep the crack.</span></h2><p>Evidence of age is the one material nobody can specify. If it is sound, it stays, and the new work steps politely around it.</p></div>
+  <div class="row r2"><figure><div class="slice"><img loading="lazy" src="img/hero.jpg" alt="A shaft of late sun across a plaster wall" style="object-position:38% 50%;transform:scale(1.5)"></div></figure><h2><span data-s="5" data-w>Follow the sun.</span></h2><p>We spend a full day in every room before drawing it, marking where light lands each hour. The plan usually draws itself after that.</p></div>
+  <div class="row r3"><h2><span data-s="-5" data-w>Touch decides.</span></h2><p>Budget goes where hands go: the door pull, the stair rail, the table edge. Everything you only look at can be plain.</p></div>
+</section>
+
+<style>
+.salt{background:var(--espresso);color:var(--ivory)}
+.wide{position:relative;height:min(108vh,62vw);min-height:460px;overflow:hidden}
+.wide img{height:116%;transform:translateY(var(--py,0))}
+.wide::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(#2a191200,#2a1912d9)}
+.salt h2{position:relative;z-index:2;font-size:clamp(52px,14.6vw,272px);line-height:.8;letter-spacing:-.05em;white-space:nowrap;margin-top:-.44em;padding-left:var(--gut)}
+.spread{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(56px,7vw,120px) 0 clamp(100px,13vw,200px);align-items:start}
+.story{grid-column:2/6}
+.story .say{font-size:clamp(26px,2.5vw,40px);line-height:1.18;margin-bottom:28px;text-wrap:pretty}
+.story p+p{margin-top:16px}
+.story p{color:#dfd3c0}
+.story dl{display:grid;grid-template-columns:auto 1fr;gap:0 28px;margin-top:44px}
+.story dt,.story dd{border-top:2px solid #6d5546;padding-block:12px}
+.story dt{font-weight:600}
+.bar{grid-column:7/12;z-index:3}.bar .slice{aspect-ratio:4/5}
+.mats{grid-column:6/13;display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;transition:grid-template-columns .7s var(--open)}
+.mats li{position:relative;height:clamp(180px,20vw,330px);background:50%/cover}
+.mats:has(li:nth-child(1):hover){grid-template-columns:2.2fr 1fr 1fr 1fr}
+.mats:has(li:nth-child(2):hover){grid-template-columns:1fr 2.2fr 1fr 1fr}
+.mats:has(li:nth-child(3):hover){grid-template-columns:1fr 1fr 2.2fr 1fr}
+.mats:has(li:nth-child(4):hover){grid-template-columns:1fr 1fr 1fr 2.2fr}
+.mats span{position:absolute;left:0;bottom:0;background:var(--espresso);padding:8px 16px;font-size:15px;line-height:1.3}
+@media(max-width:820px){
+  .wide{height:78vh}
+  .salt h2{font-size:14.6vw}
+  .story{grid-column:1/13;padding-inline:var(--gut)}
+  .bar{grid-column:3/13;margin-top:64px}
+  .mats{grid-column:1/13;grid-template-columns:1fr 1fr!important;gap:0}
+  .mats li{height:46vw}
+}
+</style>
+<section class="salt" id="salt-house">
+  <div class="wide" id="wide"><img loading="lazy" src="img/suite.jpg" alt="Hotel suite under old timber trusses with a stone bed platform and curved plaster wall"></div>
+  <h2>The Salt House</h2>
+  <div class="spread">
+    <div class="story">
+      <p class="say">For ninety years this warehouse held salt. It now holds twenty-two bedrooms, and the walls still taste faintly of the sea.</p>
+      <p>The trusses could not be moved, so nothing touches them. Each suite is a freestanding plaster room set inside the old hall, open at the top, with the original roof as its ceiling.</p>
+      <p>Downstairs the mood turns. The bar is cut from red marble and lit by a single alabaster lamp, set low enough to make strangers lean in.</p>
+      <dl><dt>Building</dt><dd>Harbour salt store, 1891</dd><dt>Now</dt><dd>Hotel, 22 rooms and a bar</dd><dt>Our part</dt><dd>Interior architecture, furniture, styling</dd></dl>
+    </div>
+    <figure class="bar"><div class="slice"><img loading="lazy" src="img/bar.jpg" alt="Hotel bar with a red marble counter and a glowing alabaster lamp"></div></figure>
+    <ul class="mats" aria-label="Materials used">
+      <li style="background-image:url(img/travertine.jpg)"><span>Pitted travertine</span></li><li style="background-image:url(img/mohair.jpg)"><span>Burgundy mohair</span></li><li style="background-image:url(img/walnut.jpg)"><span>End-grain walnut</span></li><li style="background-image:url(img/tile.jpg)"><span>Glazed olive tile</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.words{background:var(--stone);padding:clamp(90px,11vw,180px) var(--gut);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.words h2{grid-column:1/4;font-size:clamp(30px,2.8vw,46px);line-height:1.05}
+.tabs{grid-column:1/4;grid-row:2;align-self:end;display:grid;justify-items:start}
+.tabs button{background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font-weight:600;color:#54463a;text-align:left}
+.tabs button[aria-selected=true]{color:var(--burgundy);box-shadow:inset 0 -4px var(--burgundy)}
+.qs{grid-column:4/13;grid-row:1/3;display:grid}
+.q{grid-area:1/1;visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--open),visibility .8s}
+.q.on{visibility:visible;clip-path:inset(-10px)}
+.q blockquote{font:300 clamp(38px,6vw,104px)/1.02 var(--serif);letter-spacing:-.035em;color:var(--burgundy);text-wrap:pretty}
+.q figcaption{margin-top:36px;font-weight:600}
+.note{grid-column:4/13;margin-top:40px;font-size:15px;color:#4a3d32}
+@media(max-width:820px){.words>*{grid-column:1/13!important;grid-row:auto!important}.words h2{margin-bottom:24px}.tabs{order:1;margin-top:28px;display:flex;flex-wrap:wrap;gap:4px 24px}.note{order:2}}
+</style>
+<section class="words" id="clients">
+  <h2>What clients say after a year of living in it</h2>
+  <div class="tabs" role="tablist" aria-label="Client quotes">
+    <button role="tab" id="t0" aria-controls="q0" aria-selected="true">Quarry House</button><button role="tab" id="t1" aria-controls="q1" aria-selected="false" tabindex="-1">Ledger Press</button><button role="tab" id="t2" aria-controls="q2" aria-selected="false" tabindex="-1">The Salt House</button>
+  </div>
+  <div class="qs">
+    <figure class="q on" role="tabpanel" id="q0" aria-labelledby="t0"><blockquote>They talked us out of half of what we asked for. We have not missed any of it.</blockquote><figcaption>Homeowner, Quarry House</figcaption></figure>
+    <figure class="q" role="tabpanel" id="q1" aria-labelledby="t1"><blockquote>People used to book meeting rooms. Now they fight over a seat at the table.</blockquote><figcaption>Managing director, Ledger Press</figcaption></figure>
+    <figure class="q" role="tabpanel" id="q2" aria-labelledby="t2"><blockquote>Guests photograph the ceiling. We had been about to cover it up.</blockquote><figcaption>Owner, The Salt House</figcaption></figure>
+  </div>
+  <p class="note">Sample quotes. Replace with your clients’ own words before launch.</p>
+</section>
+
+<style>
+.enq{background:var(--ivory);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(90px,11vw,180px) var(--gut) clamp(90px,11vw,170px)}
+.enq h2{grid-column:1/13;font-size:clamp(60px,12.6vw,238px);line-height:.84;letter-spacing:-.05em;color:var(--burgundy)}
+.enq form,.done{grid-column:4/13;margin-top:clamp(48px,6vw,96px)}
+.mad{font:300 clamp(27px,3.6vw,60px)/1.56 var(--serif);letter-spacing:-.02em;max-width:none}
+.mad input,.mad select{font:inherit;letter-spacing:inherit;line-height:1.2;color:var(--burgundy);background:none;border:0;border-bottom:2px solid var(--burgundy);border-radius:0;padding:0 4px;max-width:100%;appearance:none;field-sizing:content}
+.mad select{cursor:pointer;padding-right:.75em;background:linear-gradient(45deg,#0000 50%,var(--burgundy) 50%) calc(100% - .28em) 55%/.26em .26em no-repeat,linear-gradient(-45deg,#0000 50%,var(--burgundy) 50%) 100% 55%/.28em .26em no-repeat}
+.mad input::placeholder{color:#8a6a62;opacity:1}
+.mad :focus{outline:0;background-color:var(--sand)}
+.mad :user-invalid{border-bottom-style:dashed}
+#city{min-width:4.2em}#name{min-width:5.4em}#email{min-width:7em}
+.send{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.send .btn{min-height:84px;padding-inline:clamp(28px,4vw,60px);font:400 clamp(23px,2.1vw,32px)/1 var(--serif)}
+.done{background:var(--sand);padding:clamp(24px,4vw,56px)}
+.done h3{font-size:clamp(30px,3.4vw,52px);margin-bottom:20px}
+.done pre{font:inherit;white-space:pre-wrap;margin:0 0 28px;max-width:60ch}
+.done div{display:flex;flex-wrap:wrap;gap:12px}
+.done .btn+.btn{background:var(--espresso)}
+[hidden]{display:none!important}
+@media(max-width:820px){.enq form,.done{grid-column:1/13}.enq h2{font-size:20vw}}
+
+footer{background:var(--espresso);color:var(--ivory);padding:clamp(56px,6vw,96px) var(--gut) 0;overflow:hidden}
+.ft{display:flex;flex-wrap:wrap;gap:28px 64px;align-items:flex-start}
+.ft p{margin-right:auto;max-width:38ch}
+.ft a{display:block;padding-block:6px;text-underline-offset:5px}
+.mark{font:300 16.4vw/.8 var(--serif);letter-spacing:-.06em;white-space:nowrap;margin:clamp(56px,7vw,110px) 0 -.06em -.03em;color:var(--sand);max-width:none;font-size:16.4vw}
+.small{font-size:14px;color:#c9b9a3;margin-top:36px}
+</style>
+<section class="enq" id="enquire">
+  <h2 data-w>Show us the room.</h2>
+  <form id="form">
+    <p class="mad">We have
+      <select id="kind" aria-label="Type of space"><option>a house</option><option>an apartment</option><option>a workplace</option><option>a restaurant</option><option>a hotel</option><option>a shop</option></select>
+      in <input id="city" name="city" aria-label="City" placeholder="which city" required autocomplete="address-level2"> and we’d like to
+      <select id="want" aria-label="What you want to do"><option>start over</option><option>restore it</option><option>open it up</option><option>furnish it</option><option>find out what’s possible</option></select>.
+      Work could begin <select id="when" aria-label="Timing"><option>within three months</option><option>this year</option><option>next year</option><option>whenever it’s right</option></select>.
+      I’m <input id="name" name="name" aria-label="Your name" placeholder="your name" required autocomplete="name">, and you can reach me at
+      <input id="email" name="email" type="email" aria-label="Your email" placeholder="your email" required autocomplete="email">.</p>
+    <div class="send"><button class="btn">Prepare my enquiry</button><p>We’ll turn this into an email you can check and send.</p></div>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"><h3>Your enquiry is ready to send</h3><pre id="msg"></pre><div><a class="btn" id="mail">Open in email</a><button class="btn" id="copy">Copy the text</button><button class="btn" id="again">Change something</button></div></div>
+</section>
+</main>
+<footer>
+  <div class="ft"><p>Form &amp; Found is an interior architecture and design studio for homes, workplaces and hotels.</p>
+    <nav aria-label="Footer"><a href="#studio">Studio</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#pieces">Pieces</a></nav>
+    <nav aria-label="Contact"><a href="#enquire">Start a project</a><a href="mailto:studio@formandfound.example">studio@formandfound.example</a></nav></div>
+  <p class="small">Concept website. Projects, clients and contact details are samples.</p>
+  <div class="mark" aria-hidden="true" data-w>Form &amp; Found</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.classList.add('js');
+
+// Smooth scrolling (native scrolling if the library is missing or motion is reduced)
+let lenis=null;
+if(!calm&&window.Lenis){lenis=new Lenis({lerp:.11,anchors:{offset:-40}})}
+
+// Images open from a slice
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.firstElementChild.classList.add('in');seen.unobserve(e.target)}}),{threshold:.18});
+$$('.slice').forEach(s=>seen.observe(s.parentElement));
+
+// Hero lens
+const view=$('#view'),stage=$('#stage'),flip=$('#flip');
+const lens={x:0,y:0,r:0,tx:0,ty:0,tr:0};let touched=false,full=false;
+const baseR=()=>Math.max(72,Math.min(innerWidth,innerHeight)*.17);
+const rest=()=>{const s=stage.getBoundingClientRect(),v=view.getBoundingClientRect();const tall=innerWidth<innerHeight;
+  lens.tx=tall?v.width*.5-(s.left-v.left):s.width*.55;lens.tr=baseR();lens.ty=Math.min(s.height*.74,$('h1').getBoundingClientRect().bottom-s.top+lens.tr+34)};
+const aim=e=>{if(full)return;const s=stage.getBoundingClientRect();lens.tx=e.clientX-s.left;lens.ty=e.clientY-s.top;lens.tr=baseR();touched=true};
+view.addEventListener('pointermove',aim);view.addEventListener('pointerdown',aim);
+view.addEventListener('pointerleave',()=>{if(!full&&touched){touched=false;rest()}});
+flip.addEventListener('click',()=>{full=!full;view.classList.toggle('all',full);flip.setAttribute('aria-pressed',full);flip.textContent=full?'See it formed':'See it as found';
+  if(full)lens.tr=Math.hypot(stage.offsetWidth,stage.offsetHeight);else rest()});
+const park=()=>{rest();lens.x=lens.tx;lens.y=lens.ty};park();
+addEventListener('resize',()=>{if(!full&&!touched)rest()});
+
+// One loop drives the lens, the shifting lines and the parallax
+const nav=$('#nav'),wide=$('#wide'),lines=$$('[data-s]');let last=scrollY;
+const t0=performance.now();
+function tick(t){
+  const vh=innerHeight;
+  if(scrollY<vh*1.2){
+    const ready=calm||t-t0>1300, k=calm?1:.12;
+    lens.x+=(lens.tx-lens.x)*k;lens.y+=(lens.ty-lens.y)*k;if(ready)lens.r+=(lens.tr-lens.r)*(full?.05:k);
+    stage.style.setProperty('--x',lens.x.toFixed(1)+'px');stage.style.setProperty('--y',lens.y.toFixed(1)+'px');stage.style.setProperty('--r',lens.r.toFixed(1)+'px');
+  }
+  if(!calm){
+    for(const l of lines){const b=l.parentElement.getBoundingClientRect();if(b.bottom>-200&&b.top<vh+200)l.style.setProperty('--s',((b.top+b.height/2)/vh-.5)*-l.dataset.s*(innerWidth<820?.4:1)+'vw')}
+    const w=wide.getBoundingClientRect();if(w.bottom>0&&w.top<vh)wide.firstElementChild.style.setProperty('--py',-13.5*Math.min(1,Math.max(0,(vh-w.top)/(vh+w.height)))+'%');
+  }
+  spinAll();fillText();
+  const y=scrollY;if(Math.abs(y-last)>6){nav.classList.toggle('away',y>last&&y>200);last=y}
+  nav.classList.toggle('solid',y>vh-72);
+  if(lenis)lenis.raf(t);
+  requestAnimationFrame(tick);
+}
+// Services: hovering, focusing or tapping a column opens it. The picture rises in and leaves upwards.
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const cols=$$('.col');let wait;
+const pick=c=>{if(c.classList.contains('on'))return;cols.forEach(o=>{const on=o===c,was=o.classList.contains('on');o.classList.toggle('on',on);o.querySelector('h3 button').setAttribute('aria-expanded',on);
+  if(on)o.classList.remove('out');
+  else if(was){o.classList.add('out');setTimeout(()=>{if(o.classList.contains('on'))return;o.classList.add('snap');o.classList.remove('out');o.offsetWidth;o.classList.remove('snap')},850)}})};
+cols.forEach(c=>{const b=c.querySelector('h3 button');
+  c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(wait);wait=setTimeout(()=>pick(c),70)});
+  c.addEventListener('pointerleave',()=>clearTimeout(wait));
+  b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))pick(c)});b.addEventListener('click',()=>pick(c));
+  c.querySelector('.peek').addEventListener('click',e=>pick(cols[e.currentTarget.dataset.n]))});
+
+// Turntables: each piece is a ring of rendered frames kept in a few sheets
+const SMALL=Math.min(innerWidth,innerHeight)<600;
+const PIECE={sofa:{n:60,w:1000,h:540},chair:{n:48,w:600,h:600},lamp:{n:48,w:600,h:600},table:{n:48,w:600,h:600}};
+const PER=12,ACROSS=4,store={};
+const load=k=>store[k]??=Array.from({length:PIECE[k].n/PER},(_,i)=>{const m=new Image();m.ok=false;m.src=`spin/${k}-${i}${SMALL?'-s':''}.webp`;m.decode().then(()=>{m.ok=true;spins.forEach(t=>t.f=-1)}).catch(()=>{});return m});
+const spins=$$('canvas[data-piece]').map(c=>({c,x:c.getContext('2d'),k:c.dataset.piece,a:+c.dataset.a,v:0,s:0,f:-1,auto:'auto'in c.dataset,vis:false,grab:false}));
+const fit=t=>{const p=PIECE[t.k],q=SMALL?.5:1;t.c.width=p.w*q;t.c.height=p.h*q;t.f=-1};
+spins.forEach(fit);
+const near=new IntersectionObserver(es=>es.forEach(e=>{const t=spins.find(t=>t.c===e.target);t.vis=e.isIntersecting;if(t.vis)load(t.k)}),{rootMargin:'900px 0px'});
+spins.forEach(t=>near.observe(t.c));
+const draw=t=>{const p=PIECE[t.k],sh=store[t.k];if(!sh)return;const f=((Math.round((t.a+t.s)/360*p.n)%p.n)+p.n)%p.n;if(f===t.f)return;
+  let m=sh[f/PER|0],i=f%PER;if(!m.ok){m=sh.find(o=>o.ok);i=0;if(!m)return}else t.f=f;
+  const w=t.c.width,h=t.c.height;t.x.clearRect(0,0,w,h);t.x.drawImage(m,i%ACROSS*w,(i/ACROSS|0)*h,w,h,0,0,w,h)};
+$$('[data-drag]').forEach(d=>{const t=spins.find(t=>d.contains(t.c));let px=0;
+  d.addEventListener('pointerdown',e=>{t.grab=true;px=e.clientX;t.v=0;d.setPointerCapture(e.pointerId)});
+  d.addEventListener('pointermove',e=>{if(!t.grab)return;t.v=(e.clientX-px)*.45;t.a+=t.v;px=e.clientX});
+  for(const n of['pointerup','pointercancel'])d.addEventListener(n,()=>t.grab=false);
+  d.tabIndex=0;d.setAttribute('role','group');d.setAttribute('aria-label','Turn with the left and right arrow keys');
+  d.addEventListener('keydown',e=>{const q={ArrowLeft:-1,ArrowRight:1}[e.key];if(q){e.preventDefault();t.v=q*6}})});
+const turn=$('#turn'),big=turn.querySelector('.big'),sL=turn.querySelector('.sideL'),sR=turn.querySelector('.sideR');
+const spinAll=()=>{const b=turn.getBoundingClientRect(),vh=innerHeight;
+  if(b.bottom>0&&b.top<vh){const p=Math.min(1,Math.max(0,(vh-b.top)/(b.height+vh*.2))),inn=1-Math.min(1,p/.36);
+    for(const t of spins.slice(0,3))t.s=calm?0:(p-.45)*(t.k==='sofa'?400:t.k==='chair'?-260:300);
+    if(!calm){big.style.setProperty('--k',1-inn*.22);sL.style.setProperty('--tl',-inn*26+'vw');sR.style.setProperty('--tr',inn*26+'vw')}}
+  for(const t of spins){if(!t.vis)continue;if(!t.grab){t.a+=t.v;t.v*=.94;if(t.auto&&!calm&&Math.abs(t.v)<.3)t.a+=.28}draw(t)}};
+
+// Pieces: hovering a tall card swaps the turning object
+const INFO=[['chair','Moss','Lounge chair','A low chair in olive linen on walnut feet, drawn for the window at Quarry House.','#57562f'],['lamp','Perch','Floor lamp','A bronze arch and an alabaster disc, weighted by a rough travertine block. Drawn for the landing at The Salt House.','#6f5540'],['table','Shoal','Low table','One travertine slab on two feet that refuse to match: red marble and end-grain walnut.','#8d7c69'],['sofa','Ember','Sofa','Burgundy mohair on a long curve, channelled at the back because most rooms see it from behind.','#6b1a2e']];
+const tall=$('#tall'),show1=$('#show'),main=spins.find(t=>t.c.id==='main');
+tall.innerHTML=INFO.map(([k,n,w,,c],i)=>`<button style="--c:${c}" aria-pressed="${!i}"><b>${n}</b><span>${w}</span><img loading="lazy" src="spin/${k}.webp" alt=""></button>`).join('');
+let swap;const choose=i=>{const [k,n,,d]=INFO[i];[...tall.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(main.next===k||(!main.next&&main.k===k))return;main.next=k;load(k);show1.classList.add('sw');clearTimeout(swap);
+  swap=setTimeout(()=>{main.k=k;main.a=k==='sofa'?10:20;main.v=9;fit(main);main.c.setAttribute('aria-label',n+', turning');$('#pn').textContent=n;$('#pd').textContent=d;show1.classList.remove('sw')},330)};
+[...tall.children].forEach((b,i)=>{let w;b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')w=setTimeout(()=>choose(i),70)});b.addEventListener('pointerleave',()=>clearTimeout(w));b.addEventListener('click',()=>choose(i));b.addEventListener('focus',()=>choose(i))});
+
+// Opening statement fills in as it is read
+const fill=$('#fill');const words=fill.textContent.split(' ');fill.innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');const ws=[...fill.children];
+const fillText=()=>{if(calm)return;const b=fill.getBoundingClientRect(),vh=innerHeight;if(b.top>vh||b.bottom<0)return;const p=(vh*.88-b.top)/(b.height+vh*.3)*ws.length;ws.forEach((w,i)=>w.style.setProperty('--o',Math.min(1,Math.max(.16,p-i))))};
+
+// Mouse-only touches: asterisk cursor, depth on photographs, letters that thicken slightly near the pointer, magnetic buttons
+if(mouse&&!calm){
+  const star=$('#star'),tag=$('#tag'),tb=tag.firstElementChild;let mx=0,my=0,lx=0,ly=0,on=false;
+  const read=target=>{const el=target.closest?.('a,button,[data-cur]'),hot=!!el&&el.matches('a,button'),field=!!target.closest?.('input,select');
+    star.classList.toggle('hot',hot);star.style.opacity=field?0:1;const t=!hot&&!field&&el?.dataset.cur;tag.classList.toggle('say',!!t);if(t)tb.textContent=t};
+  let due=0;addEventListener('scroll',()=>{if(due||!on)return;due=setTimeout(()=>{due=0;const el=document.elementFromPoint(mx,my);if(el)read(el)},120)},{passive:true});
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!on){on=true;lx=mx;ly=my;document.documentElement.classList.add('mouse')}
+    star.style.translate=`${mx}px ${my}px`;read(e.target)});
+  document.documentElement.addEventListener('pointerleave',()=>{on=false;document.documentElement.classList.remove('mouse')});
+  const follow=()=>{lx+=(mx-lx)*.16;ly+=(my-ly)*.16;tag.style.translate=`${lx}px ${ly}px`;requestAnimationFrame(follow)};follow();
+  const rel=(el,e)=>{const b=el.getBoundingClientRect();return[(e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5]};
+  const set=(el,o)=>{for(const k in o)el.style.setProperty(k,o[k])};
+  $$('.p').forEach(p=>{p.addEventListener('pointermove',e=>{const[x,y]=rel(p,e);set(p,{'--rx':-y*5+'deg','--ry':x*7+'deg','--ix':-x*26+'px','--iy':-y*20+'px','--cx':x*34+'px','--cy':y*22+'px'})});
+    p.addEventListener('pointerleave',()=>set(p,{'--rx':'0deg','--ry':'0deg','--ix':'0px','--iy':'0px','--cx':'0px','--cy':'0px'}))});
+  $$('.row').forEach(p=>p.addEventListener('pointermove',e=>{const[x,y]=rel(p,e);set(p,{'--ix':-x*30+'px','--iy':-y*24+'px'})}));
+  $$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const[x,y]=rel(b,e);if(!b.closest('.nav,.slab'))b.style.translate=`${x*16}px ${y*14}px`});b.addEventListener('pointerleave',()=>b.style.translate='0 0')});
+  $$('[data-w]').forEach(h=>{const t=h.textContent;h.innerHTML=`<span class="sr">${t}</span>`+t.split(' ').map(w=>`<span class="ch" aria-hidden="true">${[...w].map(c=>`<i>${c==='&'?'&amp;':c}</i>`).join('')}</span>`).join(' ');const ls=[...h.querySelectorAll('i')];
+    h.addEventListener('pointermove',e=>ls.forEach(l=>{const b=l.getBoundingClientRect(),d=Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)/innerWidth;l.style.setProperty('--w',Math.round(300+130*Math.max(0,1-d/.16)))}));
+    h.addEventListener('pointerleave',()=>ls.forEach(l=>l.style.setProperty('--w',300)))});
+}
+
+// Quotes
+const tabs=$$('.tabs button'),qs=$$('.q');
+const show=i=>{tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});qs.forEach((q,j)=>q.classList.toggle('on',j===i))};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(i)});b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;show(n);tabs[n].focus()}})});
+
+requestAnimationFrame(tick);
+
+// Enquiry
+const val=i=>$('#'+i).value.trim();
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+  const m=`Hello Form & Found,\n\nWe have ${val('kind')} in ${val('city')} and we’d like to ${val('want')}. Work could begin ${val('when')}.\n\n${val('name')}\n${val('email')}`;
+  $('#msg').textContent=m;$('#mail').href='mailto:studio@formandfound.example?subject='+encodeURIComponent('Project enquiry: '+val('city'))+'&body='+encodeURIComponent(m);
+  $('#form').hidden=true;$('#done').hidden=false;$('#done').focus()});
+$('#again').addEventListener('click',()=>{$('#done').hidden=true;$('#form').hidden=false;$('#city').focus()});
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#msg').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('#msg'));b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy the text',2500)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
